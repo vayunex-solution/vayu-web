@@ -14,6 +14,7 @@ import BlurText from '../components/common/BlurText';
 import SEO from '../components/common/SEO';
 
 // Lazy-load all below-the-fold sections (code-split for faster initial load)
+const FoodNexLaunchBanner = dynamic(() => import('../components/foodnex/FoodNexLaunchBanner'), { ssr: false });
 const DualEngine = dynamic(() => import('../components/common/DualEngine'), { ssr: false });
 const ProductEcosystem = dynamic(() => import('../components/common/ProductEcosystem'), { ssr: false });
 const CoreServices = dynamic(() => import('../components/common/CoreServices'), { ssr: false });
@@ -276,7 +277,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========== SECTION 2: THE DUAL ENGINE ========== */}
+      {/* ========== SECTION 2: COMPACT FOODNEX LAUNCH BANNER ========== */}
+      <FoodNexLaunchBanner />
+
+      {/* ========== SECTION 3: THE DUAL ENGINE ========== */}
       <DualEngine />
 
       {/* ========== SECTION 3: PRODUCT ECOSYSTEM ========== */}

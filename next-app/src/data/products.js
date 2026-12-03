@@ -46,6 +46,46 @@ export const PRODUCT_STATUS = {
 
 export const PRODUCTS_DATA = [
   {
+    id: 'foodnex',
+    name: 'FoodNex POS',
+    slug: 'foodnex',
+    category: 'Offline-First Restaurant & Hotel POS',
+    status: 'LIVE',
+    statusLabel: 'LIVE',
+    statusType: 'live',
+    tagline: 'Smart offline-first restaurant, cafe & hotel POS',
+    valueProposition: 'Bill in seconds even without internet, print instant 58mm/80mm KOT & GST bills, accept Dynamic UPI QR, and run 4G/5G Table & Room QR ordering.',
+    problem: 'Restaurants, cafes, and hotels lose orders and billing speed during Wi-Fi outages, peak rushes, and fragmented kitchen communication.',
+    solution: 'An offline-first Windows POS with local SQLite engine, real-time Kitchen Display (KDS), LAN waiter app, thermal printing, and 4G/5G QR ordering.',
+    outcome: 'Never stop billing during internet outages, eliminate lost paper KOTs, and boost table turnaround with Direct WhatsApp Billing.',
+    targetAudience: 'Restaurants, cafes, cloud kitchens, bakeries, and hotels.',
+    bestFor: ['Restaurants & Cafes', 'Cloud Kitchens', 'Hotels & Resorts', 'Food Chains'],
+    capabilities: [
+      '100% Offline-First Counter POS',
+      'Real-Time Kitchen Display (KDS)',
+      '58mm/80mm ESC/POS & Dynamic UPI QR',
+      '4G/5G QR Ordering & WhatsApp Billing'
+    ],
+    officialUrl: 'https://foodnex.vayunexsolution.com/',
+    internalRoute: '/foodnex',
+    primaryCTA: {
+      label: 'Explore FoodNex',
+      url: '/foodnex',
+      external: false
+    },
+    secondaryCTA: {
+      label: 'Free Trial',
+      url: 'https://foodnex.vayunexsolution.com/download/',
+      external: true
+    },
+    accentA: '#F97316',
+    accentB: '#EA580C',
+    color: '#F97316',
+    logoUrl: '/foodnex/logos/logo.png',
+    heroImageUrl: '/foodnex/screenshots/hero-pos.jpg',
+    schemaType: 'SoftwareApplication'
+  },
+  {
     id: 'socialnex',
     name: 'SocialNex',
     slug: 'socialnex',

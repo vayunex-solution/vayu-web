@@ -1,0 +1,103 @@
+/* ============================================================
+   FOODNEX DEDICATED PRODUCT PAGE
+   ============================================================ */
+
+.fnx-page {
+  background: var(--bg-primary);
+}
+
+.fnx-page__aeo-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 2rem 0;
+}
+
+.fnx-journey {
+  padding: 4.5rem 0;
+  background: var(--bg-primary);
+}
+
+.fnx-journey__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.fnx-journey__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.fnx-journey__title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.fnx-journey__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.fnx-journey__card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: 18px;
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.fnx-journey__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.fnx-journey__card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.6rem;
+}
+
+.fnx-journey__card-desc {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.fnx-faq-section {
+  padding: 4rem 0 2rem;
+  background: var(--bg-primary);
+}
+
+.fnx-faq-section__container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 900px) {
+  .fnx-journey__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .fnx-page__aeo-wrap,
+  .fnx-journey__container,
+  .fnx-faq-section__container {
+    padding: 0 1rem;
+  }
+}

@@ -72,6 +72,8 @@ const SOCIAL_LINKS = [
 
 const getProductLogo = (id) => {
   switch (id) {
+    case 'foodnex':
+      return <img src="/foodnex/logos/logo.png" alt="" className="footer__product-logo" />;
     case 'paynex':
       return <img src={paynexLogo?.src || paynexLogo || '/images/paynex-logo.webp'} alt="" className="footer__product-logo" />;
     case 'socialnex':
