@@ -39,6 +39,12 @@ const ProductsPopup = () => {
 
     const getProductIcon = (id, color) => {
         switch (id) {
+            case 'foodnex':
+                return (
+                    <div className="popup-product-logo-wrapper">
+                        <img src="/foodnex/logos/logo.png" alt="FoodNex POS" />
+                    </div>
+                );
             case 'jwelnex':
                 return (
                     <div className="popup-product-icon-wrapper" style={{ color }}>

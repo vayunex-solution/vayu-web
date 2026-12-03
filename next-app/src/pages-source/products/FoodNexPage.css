@@ -4,6 +4,7 @@
 
 .fnx-page {
   background: var(--bg-primary);
+  overflow-x: hidden;
 }
 
 .fnx-page__aeo-wrap {

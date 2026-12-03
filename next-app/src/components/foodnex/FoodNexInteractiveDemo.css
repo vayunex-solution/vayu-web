@@ -5,6 +5,7 @@
 .fnx-demo {
   padding: 5.5rem 0;
   background: var(--bg-primary);
+  overflow-x: hidden;
 }
 
 .fnx-demo__container {
@@ -89,7 +90,7 @@
 /* ---- Stage ---- */
 .fnx-demo__stage {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: 2.5rem;
   align-items: center;
   background: var(--bg-secondary);
@@ -97,6 +98,14 @@
   border-radius: 24px;
   padding: 2rem;
   box-shadow: var(--shadow-lg);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.fnx-demo__frame-wrap,
+.fnx-demo__info {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* ---- App Frame ---- */
@@ -106,6 +115,7 @@
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 20px 44px rgba(2, 6, 23, 0.25);
+  max-width: 100%;
 }
 
 .fnx-demo__frame-bar {
@@ -125,6 +135,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+  flex: 1;
 }
 
 .fnx-demo__live-pill {
@@ -241,7 +253,7 @@
 
 @media (max-width: 1024px) {
   .fnx-demo__stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
 }
