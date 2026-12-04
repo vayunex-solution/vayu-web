@@ -15,7 +15,7 @@ Official LinkedIn: https://www.linkedin.com/company/vayunex-solution/
 Official Instagram: https://www.instagram.com/vayunexsolution
 Official Facebook: https://www.facebook.com/share/1B52ioXjqw/
 Operating Model: Dual-Engine Technology Firm
-  - Engine 1: Proprietary SaaS Software Products (SocialNex, SchoolDost, PayNex, Jwelnex ERP, InventoryNex)
+  - Engine 1: Proprietary SaaS Software Products (FoodNex POS, SocialNex, SchoolDost, PayNex, Jwelnex ERP, InventoryNex)
   - Engine 2: Bespoke Enterprise Digital Engineering & AI Squads (Next.js 14, RAG, Autonomous Agents, Tech Staffing)
 
 ================================================================================
@@ -50,6 +50,17 @@ AI & Machine Learning Engineering Squads:
 ================================================================================
 3. PROPRIETARY SAAS PRODUCT SUITE (DETAILED SPECIFICATIONS)
 ================================================================================
+
+--------------------------------------------------------------------------------
+FLAGSHIP PRODUCT: FoodNex POS
+--------------------------------------------------------------------------------
+- Category: Offline-First Restaurant, Cafe, Cloud Kitchen & Hotel POS Software
+- Release Status: LIVE (v3.14.12 — Windows 10/11 64-bit Desktop App)
+- Official Product Website: https://foodnex.vayunexsolution.com/
+- Direct 7-Day Free Trial Download: https://foodnex.vayunexsolution.com/download/
+- Vayunex Overview & Interactive Demo: https://www.vayunexsolution.com/foodnex/
+- Core Capabilities: 100% Offline-First Counter POS (local SQLite), Real-Time Kitchen Display (KDS), Visual Floor Plan & Tables, Custom Modifiers, LAN Waiter Companion App, Split Payments & Dynamic UPI QR, 58mm/80mm ESC/POS Thermal Printing & KOT, Recipe & Inventory Auto-Deduction, 4G/5G Table & Hotel Room QR Ordering, AI Menu Import, Direct WhatsApp Billing.
+- Pricing (INR/Monthly): 7-Day Free Trial (₹0, 1 Terminal), Starter POS (₹499/mo, 1 Terminal), Pro Cafe + QR + WhatsApp (₹999/mo, 2 Terminals, Most Popular), Enterprise Hotel & Chain (₹1,999/mo, 5 Terminals).
 
 --------------------------------------------------------------------------------
 PRODUCT 1: SocialNex

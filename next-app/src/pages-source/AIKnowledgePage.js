@@ -29,7 +29,7 @@ const AIKnowledgePage = () => {
             "name": "What are the core SaaS products built by Vayunex Solution?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Vayunex Solution's proprietary product portfolio includes SocialNex (AI social media operations), SchoolDost (verified student academic network), PayNex (GST-compliant payment and invoicing infrastructure), Jwelnex ERP (jewellery retail management with RFID tracking), and InventoryNex (multi-warehouse inventory telemetry)."
+              "text": "Vayunex Solution's proprietary product portfolio includes FoodNex POS (offline-first restaurant, cafe & hotel POS with KDS, thermal printing, and 4G/5G QR ordering), SocialNex (AI social media operations), SchoolDost (verified student academic network), PayNex (GST-compliant payment and invoicing infrastructure), Jwelnex ERP (jewellery retail management with RFID tracking), and InventoryNex (multi-warehouse inventory telemetry)."
             }
           },
           {
@@ -87,6 +87,9 @@ Contact Email: contact@vayunexsolution.com`}
           <div className="ai-data-section">
             <h2>Proprietary SaaS Product Ecosystem</h2>
             <ul className="ai-list">
+              <li>
+                <strong>FoodNex POS (Live — Flagship):</strong> Offline-first Windows 10/11 desktop POS and cloud ordering operating system for restaurants, cafes, cloud kitchens, and hotels featuring KDS, 58mm/80mm thermal printing, Dynamic UPI QR, 4G/5G Table &amp; Room QR ordering, and Direct WhatsApp Billing. Live at <a href="https://foodnex.vayunexsolution.com/" target="_blank" rel="noopener noreferrer">foodnex.vayunexsolution.com</a> and <a href="/foodnex/">/foodnex/</a>.
+              </li>
               <li>
                 <strong>SocialNex (Beta Available):</strong> AI-powered social media command center centralizing multi-platform scheduling, AI caption co-piloting, and cross-channel engagement analytics. Live at <a href="https://socialnex.vayunexsolution.com/" target="_blank" rel="noopener noreferrer">socialnex.vayunexsolution.com</a>.
               </li>

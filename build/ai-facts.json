@@ -52,6 +52,22 @@
   "ecosystem": {
     "products": [
       {
+        "name": "FoodNex POS",
+        "category": "Offline-First Restaurant, Cafe & Hotel POS",
+        "status": "LIVE",
+        "version": "3.14.12",
+        "platform": "Windows 10/11 64-bit",
+        "official_url": "https://foodnex.vayunexsolution.com/",
+        "download_url": "https://foodnex.vayunexsolution.com/download/",
+        "overview_url": "https://www.vayunexsolution.com/foodnex/",
+        "pricing_inr_monthly": {
+          "trial_7_days": 0,
+          "starter_pos": 499,
+          "pro_cafe_qr_whatsapp": 999,
+          "enterprise_hotel_chain": 1999
+        }
+      },
+      {
         "name": "SocialNex",
         "category": "AI Social Media Command Center",
         "status": "BETA AVAILABLE",

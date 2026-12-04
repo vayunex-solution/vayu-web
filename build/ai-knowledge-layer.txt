@@ -19,6 +19,12 @@ Operating Model: Product-Led Engineering (Own SaaS Ecosystem + Enterprise Client
 
 ## Proprietary SaaS Products & Ecosystem Index
 
+0. FoodNex POS (Flagship Offline-First Restaurant, Cafe & Hotel POS)
+- Status: LIVE (v3.14.12)
+- Official Web Application: https://foodnex.vayunexsolution.com/
+- Direct 7-Day Free Trial Download: https://foodnex.vayunexsolution.com/download/
+- Informational Overview & Interactive Demo: https://www.vayunexsolution.com/foodnex/
+
 1. SocialNex (Social Media Command Center)
 - Status: BETA AVAILABLE
 - Official Web Application: https://socialnex.vayunexsolution.com/

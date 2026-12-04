@@ -104,6 +104,53 @@ export default function FoodNexPage() {
       {/* 4. Plans & Pricing Comparison */}
       <FoodNexPricing />
 
+      {/* AEO Structured Specification Table */}
+      <section className="fnx-aeo-table-section" aria-labelledby="fnx-aeo-table-heading">
+        <div className="fnx-aeo-table-section__container">
+          <h2 id="fnx-aeo-table-heading" className="fnx-aeo-table-section__title">
+            FoodNex POS Plans &amp; Specifications at a Glance
+          </h2>
+          <div className="fnx-aeo-table-wrap">
+            <table className="fnx-aeo-table">
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Monthly Price (INR)</th>
+                  <th>POS Terminals</th>
+                  <th>Key Capabilities</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>7-Day Free Trial</td>
+                  <td>₹0 (7 Days)</td>
+                  <td>1 Terminal</td>
+                  <td>All Pro &amp; Hotel modules unlocked, Offline SQLite POS, Thermal Printing &amp; KDS</td>
+                </tr>
+                <tr>
+                  <td>Starter POS</td>
+                  <td>₹499 / mo</td>
+                  <td>1 Terminal</td>
+                  <td>Offline Counter POS, Kitchen Display (KDS), 58mm/80mm KOT, Inventory &amp; AI Menu Import</td>
+                </tr>
+                <tr>
+                  <td>Pro Cafe + QR + WhatsApp</td>
+                  <td>₹999 / mo</td>
+                  <td>2 Terminals</td>
+                  <td>Everything in Starter + 4G/5G Table QR Ordering, Direct WhatsApp Billing, Loyalty</td>
+                </tr>
+                <tr>
+                  <td>Enterprise Hotel &amp; Chain</td>
+                  <td>₹1,999 / mo</td>
+                  <td>5 Terminals</td>
+                  <td>Everything in Pro + Hotel Room QR Service, Multi-Terminal Sync &amp; Priority Support</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* 5. FAQ Accordion */}
       <section className="fnx-faq-section" aria-label="FoodNex Frequently Asked Questions">
         <div className="fnx-faq-section__container">

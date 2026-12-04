@@ -102,3 +102,60 @@
     padding: 0 1rem;
   }
 }
+
+/* ---- AEO Structured Comparison Table ---- */
+.fnx-aeo-table-section {
+  padding: 3.5rem 0 1rem;
+  background: var(--bg-primary);
+}
+
+.fnx-aeo-table-section__container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.fnx-aeo-table-section__title {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+.fnx-aeo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  background: var(--bg-secondary);
+}
+
+.fnx-aeo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.fnx-aeo-table th,
+.fnx-aeo-table td {
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.fnx-aeo-table th {
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.fnx-aeo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .fnx-aeo-table-section__container {
+    padding: 0 1rem;
+  }
+}
