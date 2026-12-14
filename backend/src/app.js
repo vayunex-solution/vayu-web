@@ -37,10 +37,10 @@ app.use(helmet({
     crossOriginResourcePolicy: { policy: "cross-origin" }
 }));
 
-// Rate limiting to prevent abuse
+// Rate limiting to prevent abuse (high limit for dashboard polling & visitor telemetry)
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes)
+    max: 1500, // Limit each IP to 1500 requests per 15 minutes
     standardHeaders: true,
     legacyHeaders: false,
 });

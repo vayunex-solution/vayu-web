@@ -364,58 +364,81 @@
         document.getElementById('adminUser').textContent = username;
 
         // Fetch actual data
-        async function refreshData() {
+        async function fetchFingerprints(headers) {
+            const tbody = document.getElementById('fingerprintsTableBody');
             try {
-                const headers = getAuthHeaders();
-                
+                const resFp = await fetch(`${CONFIG.API_BASE_URL}/analytics/fingerprints`, { headers });
+                if (!resFp.ok) {
+                    if (tbody) {
+                        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;">Unable to load fingerprints (HTTP ${resFp.status}). Please wait a moment or re-login.</td></tr>`;
+                    }
+                    return;
+                }
+                const fpData = await resFp.json();
+                populateFingerprints(fpData);
+            } catch (fpErr) {
+                console.warn('Fingerprints endpoint unavailable:', fpErr);
+                if (tbody) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;">Could not reach fingerprints API.</td></tr>';
+                }
+            }
+        }
+
+        async function refreshData() {
+            const headers = getAuthHeaders();
+            // Run fingerprints & blog stats independently so an error in one card never blocks others
+            fetchFingerprints(headers);
+            fetchActualBlogStats();
+
+            try {
                 // Traffic
                 const resTraffic = await fetch(`${CONFIG.API_BASE_URL}/analytics/traffic`, { headers });
-                const traffic = await resTraffic.json();
-                document.getElementById('valTotalVisitors').textContent = traffic.totalVisitors.toLocaleString();
-                
+                if (resTraffic.ok) {
+                    const traffic = await resTraffic.json();
+                    document.getElementById('valTotalVisitors').textContent = (traffic.totalVisitors || 0).toLocaleString();
+                }
+
                 // Live
                 const resLive = await fetch(`${CONFIG.API_BASE_URL}/analytics/live`, { headers });
-                const live = await resLive.json();
-                document.getElementById('valLiveUsers').textContent = live.activeUsers;
-                populateLeadsLog(live.recentLeads);
+                if (resLive.ok) {
+                    const live = await resLive.json();
+                    document.getElementById('valLiveUsers').textContent = live.activeUsers || 0;
+                    populateLeadsLog(live.recentLeads || []);
+                }
 
                 // Leads
                 const resLeads = await fetch(`${CONFIG.API_BASE_URL}/analytics/leads`, { headers });
-                const leads = await resLeads.json();
-                populateLeadChannels(leads);
+                if (resLeads.ok) {
+                    const leads = await resLeads.json();
+                    populateLeadChannels(leads);
+                }
 
                 // Products
                 const resProducts = await fetch(`${CONFIG.API_BASE_URL}/analytics/products`, { headers });
-                const products = await resProducts.json();
-                populateProducts(products);
+                if (resProducts.ok) {
+                    const products = await resProducts.json();
+                    populateProducts(products);
+                }
 
                 // Referrals
                 const resRefs = await fetch(`${CONFIG.API_BASE_URL}/analytics/referrals`, { headers });
-                const refs = await resRefs.json();
-                populateReferrals(refs);
+                if (resRefs.ok) {
+                    const refs = await resRefs.json();
+                    populateReferrals(refs);
+                }
 
                 // AI
                 const resAi = await fetch(`${CONFIG.API_BASE_URL}/analytics/ai`, { headers });
-                const ai = await resAi.json();
-                populateAi(ai);
+                if (resAi.ok) {
+                    const ai = await resAi.json();
+                    populateAi(ai);
+                }
 
                 // Geography
                 const resGeo = await fetch(`${CONFIG.API_BASE_URL}/analytics/geography`, { headers });
-                const geo = await resGeo.json();
-                populateGeography(geo);
-
-                // Top Blogs
-                fetchActualBlogStats();
-
-                // Device Fingerprints (FingerprintJS)
-                try {
-                    const resFp = await fetch(`${CONFIG.API_BASE_URL}/analytics/fingerprints`, { headers });
-                    if (resFp.ok) {
-                        const fpData = await resFp.json();
-                        populateFingerprints(fpData);
-                    }
-                } catch (fpErr) {
-                    console.warn('Fingerprints endpoint unavailable:', fpErr);
+                if (resGeo.ok) {
+                    const geo = await resGeo.json();
+                    populateGeography(geo);
                 }
 
             } catch (err) {
@@ -681,8 +704,8 @@
         // Initial trigger
         refreshData();
 
-        // Real-time automatic sync every 10 seconds
-        setInterval(refreshData, 10000);
+        // Real-time automatic sync every 30 seconds
+        setInterval(refreshData, 30000);
     </script>
 </body>
 </html>
