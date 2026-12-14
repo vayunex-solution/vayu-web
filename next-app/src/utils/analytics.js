@@ -26,6 +26,8 @@ const adapters = {
 
 const TRACKING_API = 'https://api.web.vayunexsolution.com/api/analytics/track';
 
+import { getVisitorFingerprint, getCachedFingerprintSync } from './fingerprint';
+
 const getSessionId = () => {
     try {
         let sid = sessionStorage.getItem('vayunex_session_id');
@@ -41,11 +43,14 @@ const getSessionId = () => {
 
 const sendTelemetryToBackend = (eventName, payload) => {
     try {
+        const fp = getCachedFingerprintSync();
         const body = JSON.stringify({
             eventType: eventName,
             pageUrl: window.location.pathname,
             referrer: document.referrer || null,
             sessionId: getSessionId(),
+            visitorFingerprint: fp?.visitorId || null,
+            fingerprintMeta: fp || null,
             product: payload?.product_name || payload?.service_name || null,
             leadType: payload?.capture_type || null,
             leadData: payload
@@ -65,8 +70,21 @@ const sendTelemetryToBackend = (eventName, payload) => {
     } catch (e) {}
 };
 
-// 25s Real-time Heartbeat for Live Active Sessions
+// 25s Real-time Heartbeat for Live Active Sessions + FingerprintJS init
 if (typeof window !== 'undefined') {
+    setTimeout(() => {
+        getVisitorFingerprint().then((fp) => {
+            if (fp?.visitorId) {
+                try {
+                    const sentKey = 'vayunex_fp_sent';
+                    if (!sessionStorage.getItem(sentKey)) {
+                        sessionStorage.setItem(sentKey, '1');
+                        sendTelemetryToBackend('fingerprint_identify', { visitorId: fp.visitorId });
+                    }
+                } catch (e) {}
+            }
+        });
+    }, 400);
     setInterval(() => {
         if (document.visibilityState === 'visible') {
             sendTelemetryToBackend('heartbeat', {});

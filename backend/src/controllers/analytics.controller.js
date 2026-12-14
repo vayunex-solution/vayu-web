@@ -1,6 +1,7 @@
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const crypto = require('crypto');
+const fingerprintService = require('../services/fingerprint.service');
 
 // In-memory cache for IP geo info
 const ipGeoCache = new Map();
@@ -19,7 +20,9 @@ exports.trackEvent = async (req, res) => {
             sessionId: clientSessionId = null,
             product = null,
             leadType = null,
-            leadData = null
+            leadData = null,
+            visitorFingerprint = null,
+            fingerprintMeta = null
         } = req.body || {};
 
         const rawIp = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || '127.0.0.1';
@@ -133,6 +136,22 @@ exports.trackEvent = async (req, res) => {
             });
         }
 
+        if (visitorFingerprint) {
+            fingerprintService.recordFingerprint({
+                visitorId: visitorFingerprint,
+                meta: fingerprintMeta || {},
+                ipAddress,
+                country: visitor.country,
+                state: visitor.state,
+                city: visitor.city,
+                device: visitor.device,
+                browser: visitor.browser,
+                pageUrl,
+                referrer,
+                sessionId
+            });
+        }
+
         res.status(200).json({ status: 'ok', sessionId });
     } catch (error) {
         console.error('Analytics track error:', error.message);
@@ -157,6 +176,16 @@ exports.getTrafficStats = async (req, res) => {
             sessions,
             avgSessionDuration: Math.round(avgSessionDuration)
         });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -191,6 +220,16 @@ exports.getPageStats = async (req, res) => {
     }
 };
 
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 exports.getLeadStats = async (req, res) => {
     try {
         const leads = await prisma.lead.groupBy({
@@ -204,6 +243,16 @@ exports.getLeadStats = async (req, res) => {
         });
 
         res.json(stats);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -223,6 +272,16 @@ exports.getProductStats = async (req, res) => {
         });
 
         res.json(stats);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -248,6 +307,16 @@ exports.getAiStats = async (req, res) => {
     }
 };
 
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 exports.getReferralStats = async (req, res) => {
     try {
         const standardSources = ['Google', 'Direct', 'Referral'];
@@ -265,6 +334,16 @@ exports.getReferralStats = async (req, res) => {
         });
 
         res.json(result);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -306,6 +385,16 @@ exports.getGeographyStats = async (req, res) => {
     }
 };
 
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 exports.getLiveStats = async (req, res) => {
     try {
         const fifteenMinsAgo = new Date(Date.now() - 15 * 60000);
@@ -325,6 +414,27 @@ exports.getLiveStats = async (req, res) => {
             activeUsers,
             recentLeads
         });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.getFingerprintStats = async (req, res) => {
+    try {
+        const limit = Math.min(500, Math.max(10, parseInt(req.query.limit || '200', 10) || 200));
+        const summary = fingerprintService.getFingerprintSummary(limit);
+        res.json(summary);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

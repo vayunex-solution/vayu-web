@@ -105,6 +105,12 @@
                         Business BI
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="#fingerprintsPanel" class="nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+                        Device Fingerprints
+                    </a>
+                </li>
                 <li style="margin: 15px 16px 5px; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">
                     Core Portal
                 </li>
@@ -281,7 +287,7 @@
             </div>
 
             <!-- Leads details log -->
-            <div class="glass-panel" style="padding: 24px; margin-bottom: 40px;">
+            <div class="glass-panel" style="padding: 24px; margin-bottom: 30px;">
                 <div class="card-header">
                     <h3 class="card-title">Recent Visitor Leads Log</h3>
                 </div>
@@ -298,6 +304,47 @@
                         </thead>
                         <tbody id="leadsLogBody">
                             <!-- Populated on load -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FingerprintJS Device Intelligence Panel -->
+            <div id="fingerprintsPanel" class="glass-panel" style="padding: 24px; margin-bottom: 40px;">
+                <div class="card-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+                    <div>
+                        <h3 class="card-title" style="margin-bottom: 4px;">Visitor Device Fingerprints (FingerprintJS)</h3>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Persistent browser &amp; device identification across sessions</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                        <span class="badge" style="background: rgba(59, 130, 246, 0.14); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;">
+                            Unique Devices: <strong id="fpTotalDevices">0</strong>
+                        </span>
+                        <span class="badge" style="background: rgba(16, 185, 129, 0.14); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;">
+                            Returning: <strong id="fpReturningDevices">0</strong>
+                        </span>
+                        <span class="badge" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;">
+                            Avg Confidence: <strong id="fpAvgConfidence">0</strong>
+                        </span>
+                        <input id="fpSearchInput" type="search" placeholder="Filter ID, IP, city, browser..." style="padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.04); color: var(--text-primary); font-size: 0.82rem; min-width: 210px;" />
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Visitor ID (FingerprintJS)</th>
+                                <th>Confidence</th>
+                                <th>Device &amp; Browser</th>
+                                <th>Location &amp; IP</th>
+                                <th>Screen / Timezone</th>
+                                <th>Last Page</th>
+                                <th>Visits</th>
+                                <th>Last Seen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fingerprintsTableBody">
+                            <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;">Loading device fingerprints...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -359,6 +406,17 @@
 
                 // Top Blogs
                 fetchActualBlogStats();
+
+                // Device Fingerprints (FingerprintJS)
+                try {
+                    const resFp = await fetch(`${CONFIG.API_BASE_URL}/analytics/fingerprints`, { headers });
+                    if (resFp.ok) {
+                        const fpData = await resFp.json();
+                        populateFingerprints(fpData);
+                    }
+                } catch (fpErr) {
+                    console.warn('Fingerprints endpoint unavailable:', fpErr);
+                }
 
             } catch (err) {
                 console.error("Failed to load analytics data", err);
@@ -565,6 +623,60 @@
                 console.error("Failed to fetch blog stats:", err);
             }
         }
+
+        let latestFingerprints = [];
+
+        function renderFingerprintRows(list) {
+            const tbody = document.getElementById('fingerprintsTableBody');
+            if (!tbody) return;
+            const query = (document.getElementById('fpSearchInput')?.value || '').trim().toLowerCase();
+            const filtered = query
+                ? list.filter((f) =>
+                    [f.visitorId, f.ipAddress, f.city, f.country, f.browser, f.device, f.platform, f.lastPageUrl]
+                        .filter(Boolean)
+                        .some((v) => String(v).toLowerCase().includes(query))
+                )
+                : list;
+
+            tbody.innerHTML = filtered.map((fp) => {
+                const confPct = typeof fp.confidence === 'number' ? `${Math.round(fp.confidence * 100)}%` : '—';
+                return `
+                    <tr>
+                        <td>
+                            <code style="font-size: 0.8rem; color: var(--primary); background: rgba(0,242,254,0.08); padding: 3px 7px; border-radius: 6px;">${escapeHtml(fp.visitorId)}</code>
+                        </td>
+                        <td><span class="badge badge-published">${confPct}</span></td>
+                        <td>
+                            <div style="font-weight: 500;">${escapeHtml(fp.device || 'Desktop')} · ${escapeHtml(fp.browser || 'Browser')}</div>
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(fp.platform || '')}</div>
+                        </td>
+                        <td>
+                            <div>${escapeHtml(fp.city || 'Unknown')}${fp.country ? ', ' + escapeHtml(fp.country) : ''}</div>
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(fp.ipAddress || '')}</div>
+                        </td>
+                        <td>
+                            <div>${escapeHtml(fp.screen || '—')}</div>
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(fp.timezone || '')}</div>
+                        </td>
+                        <td><code style="font-size: 0.78rem;">${escapeHtml(fp.lastPageUrl || '/')}</code></td>
+                        <td><strong>${fp.visitCount || 1}</strong> <span style="font-size: 0.75rem; color: var(--text-muted);">(${fp.eventCount || 1} ev)</span></td>
+                        <td style="font-size: 0.8rem; color: var(--text-muted);">${fp.lastSeenAt ? new Date(fp.lastSeenAt).toLocaleString() : '—'}</td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;">No device fingerprints captured yet.</td></tr>';
+        }
+
+        function populateFingerprints(data) {
+            document.getElementById('fpTotalDevices').textContent = (data.totalUniqueDevices || 0).toLocaleString();
+            document.getElementById('fpReturningDevices').textContent = (data.returningDevices || 0).toLocaleString();
+            document.getElementById('fpAvgConfidence').textContent = data.avgConfidence ? `${Math.round(data.avgConfidence * 100)}%` : '—';
+            latestFingerprints = Array.isArray(data.fingerprints) ? data.fingerprints : [];
+            renderFingerprintRows(latestFingerprints);
+        }
+
+        document.getElementById('fpSearchInput')?.addEventListener('input', () => {
+            renderFingerprintRows(latestFingerprints);
+        });
 
         // Initial trigger
         refreshData();

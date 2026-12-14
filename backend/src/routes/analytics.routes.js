@@ -16,5 +16,6 @@ router.get('/live', analyticsController.getLiveStats);
 router.get('/products', analyticsController.getProductStats);
 router.get('/ai', analyticsController.getAiStats);
 router.get('/referrals', analyticsController.getReferralStats);
+router.get('/fingerprints', analyticsController.getFingerprintStats);
 
 module.exports = router;
