@@ -9,7 +9,12 @@ import FinalCTA from '../../components/common/FinalCTA';
 import FoodNexSpotlight from '../../components/foodnex/FoodNexSpotlight';
 import FoodNexInteractiveDemo from '../../components/foodnex/FoodNexInteractiveDemo';
 import FoodNexPricing from '../../components/foodnex/FoodNexPricing';
-import { FOODNEX_PRODUCT, FOODNEX_JOURNEY, FOODNEX_FAQS } from '../../data/foodnexData';
+import {
+  FOODNEX_PRODUCT,
+  FOODNEX_JOURNEY,
+  FOODNEX_FAQS,
+  FOODNEX_RELEASES,
+} from '../../data/foodnexData';
 import './FoodNexPage.css';
 
 export default function FoodNexPage() {
@@ -72,12 +77,58 @@ export default function FoodNexPage() {
         <Breadcrumbs />
         <QuickAnswers
           title="What is FoodNex POS?"
-          answer="FoodNex POS (v3.14.12) by Vayunex Solution is an offline-first desktop POS and cloud ordering platform for restaurants, cafes, cloud kitchens, and hotels. It runs Counter POS, Floor Plan & Table Management, Kitchen Display (KDS), 58mm/80mm ESC/POS thermal printing, and recipe inventory locally on Windows 10/11 without internet, while supporting 4G/5G Table & Room QR ordering, AI Menu Import, and Direct WhatsApp Billing."
+          answer="FoodNex POS (v3.14.13) by Vayunex Solution is an offline-first desktop POS and cloud ordering platform for restaurants, cafes, cloud kitchens, and hotels. It runs Counter POS, Floor Plan & Table Management, Kitchen Display (KDS), 58mm/80mm ESC/POS thermal printing, and recipe inventory locally on Windows 10/11 without internet, while supporting 4G/5G Table & Room QR ordering, AI Menu Import, and Direct WhatsApp Billing."
         />
       </div>
 
       {/* 2. Interactive 8-Module Demo */}
       <FoodNexInteractiveDemo />
+
+      {/* 2.5 What's New in v3.14.13 + Previous Release v3.14.12 */}
+      <section className="fnx-releases" aria-labelledby="fnx-releases-heading">
+        <div className="fnx-releases__container">
+          <div className="fnx-releases__header">
+            <span className="fnx-demo__eyebrow">
+              {FOODNEX_RELEASES.latest.badge} · {FOODNEX_RELEASES.latest.version}
+            </span>
+            <h2 id="fnx-releases-heading" className="fnx-releases__title">
+              {FOODNEX_RELEASES.latest.title}
+            </h2>
+            <p className="fnx-releases__subtitle">{FOODNEX_RELEASES.latest.subtitle}</p>
+          </div>
+
+          <div className="fnx-releases__grid">
+            {FOODNEX_RELEASES.latest.highlights.map((item) => (
+              <article key={item.id} className="fnx-release-card">
+                <span className="fnx-release-card__tag">{FOODNEX_RELEASES.latest.version}</span>
+                <h3 className="fnx-release-card__title">{item.title}</h3>
+                <p className="fnx-release-card__desc">{item.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="fnx-releases__prev">
+            <div className="fnx-releases__prev-head">
+              <span className="fnx-releases__prev-badge">{FOODNEX_RELEASES.previous.label}</span>
+              <a
+                href={FOODNEX_PRODUCT.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fnx-releases__prev-cta"
+              >
+                Download {FOODNEX_RELEASES.latest.version} (7-Day Free Trial) &rarr;
+              </a>
+            </div>
+            <ul className="fnx-releases__prev-list">
+              {FOODNEX_RELEASES.previous.items.map((feat, idx) => (
+                <li key={idx} className="fnx-releases__prev-item">
+                  {feat}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* 3. How FoodNex Works (3-Step Journey) */}
       <section className="fnx-journey" aria-labelledby="fnx-journey-heading">

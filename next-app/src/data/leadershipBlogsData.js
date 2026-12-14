@@ -440,6 +440,162 @@ export const fallbackLeadershipBlogs = [
       <p>Promising university graduates and junior engineers are embedded directly into active enterprise sprints, pairing daily with senior leaders to master prompt optimization, model quantization, and distributed GPU inference.</p>
       <p>Learn more about our engineering team on the <a href="/people">Leadership Directory</a> or explore dedicated AI services at <a href="/services/ai-data-science">AI & Data Science</a>.</p>
     `
+  },
+  {
+    id: 109,
+    title: 'How FoodNex POS v3.14.13 Delivers 100% Offline Restaurant Billing, Anti-Fake-Order QR PINs & Direct WhatsApp Receipts',
+    slug: 'offline-first-restaurant-pos-architecture-foodnex-v3-14-13',
+    author: 'Sandeep Kumar',
+    category: { name: 'Systems Architecture', slug: 'systems-architecture' },
+    tags: ['FoodNex POS', 'Offline-First POS', 'Restaurant Software', 'QR Ordering Security', 'WhatsApp Billing', 'ESC/POS Thermal Printing'],
+    featuredImage: '/foodnex/screenshots/hero-pos.jpg',
+    status: 'published',
+    createdAt: '2026-12-14T10:00:00.000Z',
+    updatedAt: '2026-12-14T10:00:00.000Z',
+    publishDate: '2026-12-14T10:00:00.000Z',
+    seoTitle: 'FoodNex POS v3.14.13: Offline Restaurant Billing & Anti-Fake-Order QR Security',
+    seoDescription: 'Explore how Vayunex Solution engineered FoodNex POS v3.14.13 with an offline-first SQLite engine, per-table Dine-In QR PINs, 1-click device blocking, and WhatsApp receipt auto-fill.',
+    aiSummary: 'Key highlights of FoodNex POS v3.14.13 by Vayunex Solution:\n• 100% offline-first Windows 10/11 desktop POS powered by a local SQLite engine.\n• Anti-Fake-Order Per-Table 4-digit Dine-In PIN with Manual, Per-Order, Daily, Weekly, or Monthly auto-rotation.\n• 1-Click QR Device Blocking & per-device rate limiting synced across Local & 4G/5G Cloud QR.\n• QR Guest WhatsApp Auto-Fill pre-populates customer name and phone in POS Checkout.',
+    faqJson: JSON.stringify([
+      {
+        question: 'Does FoodNex POS v3.14.13 work without internet during peak restaurant hours?',
+        answer: 'Yes. FoodNex POS runs counter billing, floor plan table management, LAN Waiter Companion ordering, Kitchen Display (KDS), and 58mm/80mm ESC/POS thermal printing completely offline on Windows 10/11 using a local SQLite database.'
+      },
+      {
+        question: 'How does FoodNex v3.14.13 prevent fake remote orders from QR code photos?',
+        answer: 'FoodNex v3.14.13 introduces a unique 4-digit Per-Table Dine-In PIN with configurable auto-rotation (Manual, After Every Order, Daily, Weekly, or Monthly) plus 1-Click QR Device Blocking and per-device pending order rate-limiting.'
+      },
+      {
+        question: 'Where can I download the 7-day free trial of FoodNex POS v3.14.13?',
+        answer: 'You can download FoodNex POS v3.14.13 with all Pro and Hotel modules unlocked for 7 days (no credit card required) at https://foodnex.vayunexsolution.com/download/ or explore the interactive demo at /foodnex/.'
+      }
+    ]),
+    content: `
+      <p class="lead">When a cafe or restaurant hits peak dinner rush and the broadband drops, cloud-only POS web apps freeze—halting billing and kitchen tickets. At <a href="/">Vayunex Solution</a>, we engineered <a href="/foodnex/">FoodNex POS</a> from the ground up as an <strong>offline-first Windows 10/11 desktop operating system</strong> that never stops billing, even with zero internet.</p>
+
+      <h2>1. Local SQLite Engine: Zero Internet Dependency</h2>
+      <p>FoodNex v3.14.13 stores menus, modifiers, running table bills, recipes, and tax rules locally in an ACID-compliant SQLite engine. Counter checkout, split payments (Cash + Dynamic UPI QR + Card), 58mm/80mm ESC/POS thermal KOT printing, and LAN Waiter Companion orders execute in milliseconds over local Wi-Fi.</p>
+
+      <h2>2. What's New in FoodNex POS v3.14.13</h2>
+      <p>The v3.14.13 release focuses on <strong>4G/5G QR ordering security</strong>, faster WhatsApp receipts, and real-time terminal license visibility:</p>
+      <ul>
+        <li><strong>QR Guest WhatsApp Auto-Fill:</strong> When a guest scans a Table or Room QR, signs in with Google, and enters their WhatsApp number, their phone and name automatically pre-fill in the POS Checkout WhatsApp Receipt box.</li>
+        <li><strong>Anti-Fake-Order Per-Table Dine-In PIN:</strong> Every table gets a unique 4-digit PIN with auto-rotation options (<code>Manual</code>, <code>After Every Order</code>, <code>Daily</code>, <code>Weekly</code>, or <code>Monthly</code>) to block remote prank orders from old QR photos.</li>
+        <li><strong>1-Click QR Device Blocking &amp; Spam Protection:</strong> Staff can block abusive devices in 1 click directly from Tables or Order Details—synced to both Local and 4G/5G Cloud QR—backed by per-device pending order rate-limiting.</li>
+        <li><strong>Live Plan Status Badge:</strong> A real-time license badge (<code>Trial</code>, <code>Starter</code>, <code>Pro</code>, <code>Enterprise</code>) in the POS sidebar syncs every 30 seconds.</li>
+      </ul>
+
+      <h2>3. Quick Comparison: v3.14.12 vs. v3.14.13</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Release</th>
+            <th>Core Capabilities Introduced</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v3.14.13 (Latest)</strong></td>
+            <td>QR Guest WhatsApp Auto-Fill, Per-Table Dine-In PIN rotation, 1-Click QR Device Blocking, Live Plan Status Badge</td>
+          </tr>
+          <tr>
+            <td><strong>v3.14.12</strong></td>
+            <td>Google Sign-In on QR Menu, Marketing &amp; Guest Audience Hub, Hotel Rooms QR Ordering (+₹ markup), AI Menu Import (Photo/PDF to JSON), Direct WhatsApp Bills</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Try FoodNex POS Free for 7 Days</h2>
+      <p>Ready to test FoodNex in your cafe, restaurant, or hotel? Explore the <a href="/foodnex/">8-module interactive demo</a> or <a href="https://foodnex.vayunexsolution.com/download/" target="_blank" rel="noopener noreferrer">download the 7-Day Free Trial</a> (Windows 10/11 64-bit, no credit card required).</p>
+    `
+  },
+  {
+    id: 110,
+    title: 'Complete Guide to 4G/5G Table & Hotel Room QR Ordering, Real-Time KDS & AI Menu Import with FoodNex POS',
+    slug: 'hotel-room-qr-ordering-kds-whatsapp-billing-foodnex-guide',
+    author: 'Ved Prakash',
+    category: { name: 'Enterprise Engineering', slug: 'enterprise-engineering' },
+    tags: ['FoodNex POS', 'Hotel Room QR Ordering', 'Kitchen Display System', 'AI Menu Import', 'Restaurant POS India'],
+    featuredImage: '/foodnex/screenshots/pos-overview.webp',
+    status: 'published',
+    createdAt: '2026-12-14T11:00:00.000Z',
+    updatedAt: '2026-12-14T11:00:00.000Z',
+    publishDate: '2026-12-14T11:00:00.000Z',
+    seoTitle: '4G/5G Table & Hotel Room QR Ordering, KDS & AI Menu Import | FoodNex POS',
+    seoDescription: 'Learn how cafes, restaurants, cloud kitchens, and hotels use FoodNex POS v3.14.13 for 4G/5G QR ordering, real-time KDS, AI Menu Import, and Direct WhatsApp Billing.',
+    aiSummary: 'How FoodNex POS transforms hospitality operations:\n• 2-minute Windows setup with instant 7-Day Full-Feature Free Trial.\n• Real-Time Kitchen Display (KDS) Kanban board (Waiting -> Preparing -> Ready) eliminates lost paper KOTs.\n• 4G/5G Table & Hotel Room QR Ordering with optional room-service category markup (+₹).\n• AI Menu Import converts printed menu photos/PDFs into structured digital items.',
+    faqJson: JSON.stringify([
+      {
+        question: 'How does Hotel Room QR Ordering work in FoodNex POS?',
+        answer: 'Hotels generate unique QR codes per room. Guests scan using any 4G/5G mobile network, browse the menu (with optional room-service +₹ category markup), and place orders directly into the POS and Kitchen Display.'
+      },
+      {
+        question: 'What is AI Menu Import in FoodNex POS?',
+        answer: 'Instead of typing hundreds of dishes manually, outlet owners upload a photo or PDF of their printed menu, and FoodNex AI automatically extracts categories, item names, variants, and prices into the digital POS catalog.'
+      },
+      {
+        question: 'How much does FoodNex POS cost per month in India?',
+        answer: 'FoodNex offers a 7-Day Free Trial (₹0, all modules unlocked), Starter POS at ₹499/month (1 terminal), Pro Cafe + QR + WhatsApp at ₹999/month (2 terminals, Most Popular), and Enterprise Hotel & Chain at ₹1,999/month (5 terminals).'
+      }
+    ]),
+    content: `
+      <p class="lead">Modern cafes, restaurants, and hotels need more than a basic billing calculator. They need unified table management, a paperless Kitchen Display System (KDS), 4G/5G QR ordering, and automated inventory—without breaking when Wi-Fi slows down. <a href="/foodnex/">FoodNex POS</a> by <a href="/">Vayunex Solution</a> brings all of these together in one lightweight Windows desktop suite.</p>
+
+      <h2>1. Go Live in 3 Simple Steps</h2>
+      <ol>
+        <li><strong>Download &amp; 2-Minute Setup:</strong> Install FoodNex v3.14.13 from <a href="https://foodnex.vayunexsolution.com/download/" target="_blank" rel="noopener noreferrer">foodnex.vayunexsolution.com/download/</a> and activate your 7-Day Full-Feature Free Trial immediately.</li>
+        <li><strong>Bill Offline Without Stopping:</strong> Run Counter POS, Visual Floor Plan &amp; Tables, 58mm/80mm thermal KOTs, and LAN Waiter Companion ordering with zero internet dependency.</li>
+        <li><strong>Scale with Cloud &amp; AI Automation:</strong> Enable 4G/5G Table &amp; Hotel Room QR Ordering, AI Menu Import, Direct WhatsApp Bills, and Guest Marketing campaigns.</li>
+      </ol>
+
+      <h2>2. Key Modules Built for Speed &amp; Margin Control</h2>
+      <ul>
+        <li><strong>Real-Time Kitchen Display (KDS):</strong> Live Kanban board (<em>Waiting → Preparing → Ready</em>) with station routing and prep timers so no order is forgotten.</li>
+        <li><strong>AI Menu Import (Photo/PDF to JSON):</strong> Snap a photo of any printed menu to auto-generate categories, items, and modifiers in seconds.</li>
+        <li><strong>Hotel Room QR Service:</strong> Serve hotel guests directly in their rooms with configurable category markup (+₹) and Google Sign-In verification.</li>
+        <li><strong>Recipe &amp; Inventory Tracking:</strong> Auto-deduct raw ingredients on every sale and receive low-stock alerts before you run out of key items.</li>
+      </ul>
+
+      <h2>3. Transparent Pricing Plans (INR / Monthly)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Price</th>
+            <th>Terminals</th>
+            <th>Highlights</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>7-Day Free Trial</strong></td>
+            <td>₹0 (7 Days)</td>
+            <td>1 Terminal</td>
+            <td>All Pro &amp; Hotel modules unlocked, no credit card required</td>
+          </tr>
+          <tr>
+            <td><strong>Starter POS</strong></td>
+            <td>₹499 / mo</td>
+            <td>1 Terminal</td>
+            <td>Offline Counter POS, KDS, Thermal Printing, Inventory, AI Menu Import</td>
+          </tr>
+          <tr>
+            <td><strong>Pro Cafe + QR + WhatsApp</strong></td>
+            <td>₹999 / mo</td>
+            <td>2 Terminals</td>
+            <td>Everything in Starter + 4G/5G Table QR Ordering, Direct WhatsApp Billing, Loyalty</td>
+          </tr>
+          <tr>
+            <td><strong>Enterprise Hotel &amp; Chain</strong></td>
+            <td>₹1,999 / mo</td>
+            <td>5 Terminals</td>
+            <td>Everything in Pro + Hotel Room QR Service, Multi-Terminal Sync &amp; Priority Support</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>See every module in action on the <a href="/foodnex/">FoodNex POS Showcase &amp; Interactive Demo</a> page or contact our team at <a href="/contact/">/contact</a>.</p>
+    `
   }
 ];
 

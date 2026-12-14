@@ -23,7 +23,7 @@ Operating Model: Product-Led Engineering (Own SaaS Ecosystem + Enterprise Client
 ## Proprietary SaaS Products & Ecosystem Index
 
 0. FoodNex POS (Flagship Offline-First Restaurant, Cafe & Hotel POS)
-- Status: LIVE (v3.14.12 — Windows 10/11 64-bit)
+- Status: LIVE (v3.14.13 — Windows 10/11 64-bit)
 - Official Web Application: https://foodnex.vayunexsolution.com/
 - Direct 7-Day Free Trial Download: https://foodnex.vayunexsolution.com/download/
 - Informational Overview & Interactive Demo: https://www.vayunexsolution.com/foodnex/
@@ -100,6 +100,8 @@ Operating Model: Product-Led Engineering (Own SaaS Ecosystem + Enterprise Client
 
 ## Technical & Product Insights (Engineering Blog)
 - Blog Index: https://www.vayunexsolution.com/blog/
+- FoodNex POS v3.14.13 Offline Architecture & QR Security: https://www.vayunexsolution.com/blog/offline-first-restaurant-pos-architecture-foodnex-v3-14-13/
+- FoodNex 4G/5G Table & Hotel Room QR Ordering Guide: https://www.vayunexsolution.com/blog/hotel-room-qr-ordering-kds-whatsapp-billing-foodnex-guide/
 - SocialNex Operations Guide: https://www.vayunexsolution.com/blog/scaling-multi-channel-social-content-operations-ai-copilots/
 - SchoolDost Verified Network Architecture: https://www.vayunexsolution.com/blog/building-indias-verified-academic-student-network/
 - PayNex GST & UPI Billing Architecture: https://www.vayunexsolution.com/blog/architecting-gst-compliant-billing-automated-upi-infrastructure/

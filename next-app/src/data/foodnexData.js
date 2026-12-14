@@ -10,7 +10,7 @@ export const FOODNEX_PRODUCT = {
   subheadline:
     'Built by Vayunex Solution for Indian & global cafes, restaurants, cloud kitchens, and hotels. Bill in seconds even without internet, print instant KOT & GST bills, accept Dynamic UPI QR, and run 4G/5G Table & Room QR ordering.',
   company: 'Vayunex Solution',
-  version: '3.14.12',
+  version: '3.14.13',
   platform: 'Windows 10/11 64-bit Desktop App',
   websiteUrl: 'https://foodnex.vayunexsolution.com',
   downloadUrl: 'https://foodnex.vayunexsolution.com/download/',
@@ -268,7 +268,7 @@ export const FOODNEX_FAQS = [
   {
     question: 'What are the system requirements to run FoodNex?',
     answer:
-      'FoodNex v3.14.12 is a lightweight desktop application built for Windows 10 and Windows 11 (64-bit). Your waiters and kitchen staff can also connect via any phone or tablet browser over your local Wi-Fi.',
+      'FoodNex v3.14.13 is a lightweight desktop application built for Windows 10 and Windows 11 (64-bit). Your waiters and kitchen staff can also connect via any phone or tablet browser over your local Wi-Fi.',
   },
   {
     question: 'Which thermal printers are supported?',
@@ -286,3 +286,50 @@ export const FOODNEX_FAQS = [
       'Guests scan the QR code on their restaurant table or hotel room using any mobile network (4G/5G). Their order flows straight into your FoodNex Counter POS and Kitchen Display.',
   },
 ];
+
+export const FOODNEX_RELEASES = {
+  latest: {
+    version: 'v3.14.13',
+    badge: 'Latest Release',
+    title: "What's New in v3.14.13",
+    subtitle:
+      'Built for safer, faster 4G/5G QR ordering and live license visibility across every POS terminal.',
+    highlights: [
+      {
+        id: 'whatsapp-autofill',
+        title: 'QR Guest WhatsApp Auto-Fill',
+        description:
+          'When a guest scans a Table/Room QR, signs in with Google, and enters their WhatsApp number, their phone and name automatically pre-fill in the POS Checkout WhatsApp Receipt box.',
+      },
+      {
+        id: 'dine-in-pin',
+        title: 'Anti-Fake-Order Per-Table Dine-In PIN',
+        description:
+          'Every table has its own unique 4-digit PIN with auto-rotation options (Manual, After Every Order, Daily, Weekly, or Monthly) to block remote fake orders from old QR photos.',
+      },
+      {
+        id: 'device-blocking',
+        title: '1-Click QR Device Blocking & Spam Protection',
+        description:
+          'Staff can block abusive phones in 1 click from Tables or Order Details (synced to both Local & 4G/5G Cloud QR), backed by per-device pending order rate-limiting.',
+      },
+      {
+        id: 'live-plan-badge',
+        title: 'Live Plan Status Badge',
+        description:
+          'Real-time license plan badge (Trial, Starter, Pro, Enterprise) in the POS sidebar synced every 30 seconds.',
+      },
+    ],
+  },
+  previous: {
+    version: 'v3.14.12',
+    label: 'Previous Release · v3.14.12',
+    items: [
+      'Google Sign-In on QR Menu',
+      'Marketing & Guest Audience Hub',
+      'Hotel Rooms QR Ordering with category markup (+₹)',
+      'AI Menu Import (Photo/PDF to JSON)',
+      'Direct WhatsApp Bills',
+    ],
+  },
+};

@@ -55,7 +55,7 @@ AI & Machine Learning Engineering Squads:
 FLAGSHIP PRODUCT: FoodNex POS
 --------------------------------------------------------------------------------
 - Category: Offline-First Restaurant, Cafe, Cloud Kitchen & Hotel POS Software
-- Release Status: LIVE (v3.14.12 — Windows 10/11 64-bit Desktop App)
+- Release Status: LIVE (v3.14.13 — Windows 10/11 64-bit Desktop App)
 - Official Product Website: https://foodnex.vayunexsolution.com/
 - Direct 7-Day Free Trial Download: https://foodnex.vayunexsolution.com/download/
 - Vayunex Overview & Interactive Demo: https://www.vayunexsolution.com/foodnex/

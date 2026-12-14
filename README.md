@@ -6,7 +6,7 @@ Production source code for **[vayunexsolution.com](https://www.vayunexsolution.c
 
 ## Product Ecosystem & Flagship Showcase
 
-- **FoodNex POS (`/foodnex`)** — Flagship offline-first Restaurant, Cafe, Cloud Kitchen & Hotel POS (`v3.14.12` Windows 10/11 64-bit). Includes:
+- **FoodNex POS (`/foodnex`)** — Flagship offline-first Restaurant, Cafe, Cloud Kitchen & Hotel POS (`v3.14.13` Windows 10/11 64-bit). Includes:
   - Compact Homepage Launch Banner & Discover Our Platforms card (`/foodnex/logos/logo.png`)
   - Dedicated `/foodnex` product showcase with 8-module interactive `.mp4`/`.gif` demo (`Counter POS`, `Kitchen Display KDS`, `Floor Plan & Tables`, `Custom Modifiers`, `Waiter Companion App`, `Split Payments`, `Thermal Printing & KOT`, `Recipe & Inventory`)
   - 4-plan pricing comparison (`7-Day Free Trial ₹0`, `Starter POS ₹499/mo`, `Pro Cafe + QR + WhatsApp ₹999/mo`, `Enterprise Hotel & Chain ₹1,999/mo`)
